@@ -76,14 +76,16 @@ Instead, you can [import pre-annotated data](https://labelstud.io/guide/predicti
 
 # Quickstart
 
-To start using the models, use [docker-compose](https://docs.docker.com/compose/install/) to run the ML backend
-server.
-
-Use the following command to start serving the ML backend at `http://localhost:9090`:
+After configuring `.env` as described in [Docker build and deployment](#docker-build-and-deployment),
+run these commands from the repository root to build the local image and start the
+ML backend at `http://localhost:9090`:
 
 ```bash
-docker compose up -d --build
+docker build -t opencsgs/lb-llm-back:v1.0.0 .
+docker compose up -d
 ```
+
+If you override `ML_BACKEND_IMAGE`, use the same image tag in the build command.
 
 ## Allow the ML backend to access Label Studio data
 
